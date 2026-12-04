@@ -2,6 +2,8 @@
 
 > **Consequential knowledge, played aloud.**
 
+**Play it:** https://antonsoo.github.io/trivia/the_human_edge/
+
 The Human Edge is a browser-based trivia game about ideas that materially improve judgment, learning, strategy, communication, financial reasoning, systems thinking, and digital self-defense.
 
 It contains **120 objective, evidence-grounded questions** across **12 domains**, with three progressive hints per card, explicit assumptions, concise mechanisms, practical takeaways, source trails, solo calibration, and a full host mode for playing with friends.

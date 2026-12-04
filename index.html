@@ -1,0 +1,181 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <meta name="description" content="Two evidence-linked trivia games by Anthony Mercer: MINDMESH, about people, and The Human Edge, about judgment. Free in the browser, no account.">
+    <meta name="theme-color" content="#14110f">
+    <title>Trivia: MINDMESH and The Human Edge</title>
+    <style>
+      :root {
+        color-scheme: light dark;
+        --mm-paper: #f1ece2;
+        --mm-ink: #1b1a17;
+        --mm-red: #b5412f;
+        --mm-rule: #b9b2a3;
+        --he-table: #14110f;
+        --he-ink: #f1e8d8;
+        --he-coral: #f05a3c;
+        --he-mint: #7ff0c8;
+        --he-dim: #a99f90;
+      }
+      * { box-sizing: border-box; }
+      html, body { margin: 0; min-height: 100%; }
+      body {
+        display: grid;
+        grid-template-rows: 1fr auto;
+        min-height: 100dvh;
+        background: var(--he-table);
+        font-family: ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+      }
+      .doors {
+        display: grid;
+        grid-template-columns: 1fr 1fr;
+      }
+      .door {
+        position: relative;
+        display: flex;
+        flex-direction: column;
+        gap: 1.4rem;
+        padding: clamp(2rem, 5vw, 4.5rem) clamp(1.4rem, 4.5vw, 4rem) clamp(2rem, 4vw, 3.5rem);
+        overflow: hidden;
+        text-decoration: none;
+      }
+      .door::after {
+        content: "";
+        position: absolute;
+        inset: auto 0 0 0;
+        height: 6px;
+        transform: scaleX(0);
+        transform-origin: left;
+        transition: transform 280ms cubic-bezier(.2,.7,.2,1);
+      }
+      .door:hover::after, .door:focus-visible::after { transform: scaleX(1); }
+      .door:focus-visible { outline: 4px solid currentColor; outline-offset: -8px; }
+      .mm { background: var(--mm-paper); color: var(--mm-ink); border-right: 1px solid var(--mm-rule); }
+      .mm::after { background: var(--mm-red); }
+      .he { background: var(--he-table); color: var(--he-ink); }
+      .he::after { background: var(--he-coral); }
+      .label {
+        margin: 0;
+        font-size: .78rem;
+        letter-spacing: .12em;
+      }
+      .mm .label { font-family: ui-monospace, "SFMono-Regular", Menlo, Consolas, monospace; color: #5c564b; }
+      .mm .label b { color: var(--mm-red); font-weight: 600; }
+      .he .label { color: var(--he-dim); }
+      .he .label b { color: var(--he-mint); font-weight: 600; }
+      h2 { margin: 0; line-height: .95; font-weight: 700; }
+      .mm h2 {
+        font-size: clamp(2.6rem, 6.2vw, 5.4rem);
+        letter-spacing: .06em;
+      }
+      .mm h2 span { display: block; font-size: .3em; letter-spacing: .02em; font-weight: 400; font-style: italic; font-family: ui-serif, Georgia, serif; margin-top: .5rem; color: #4a453c; }
+      .he h2 {
+        font-family: ui-serif, "Didot", "Bodoni 72", Georgia, serif;
+        font-size: clamp(2.8rem, 6.6vw, 5.8rem);
+        letter-spacing: -.02em;
+      }
+      .he h2 span { color: var(--he-coral); }
+      .ask {
+        margin: 0;
+        max-width: 30rem;
+        font-size: clamp(1.05rem, 1.5vw, 1.25rem);
+        line-height: 1.5;
+      }
+      .mm .ask { font-family: ui-serif, Georgia, serif; }
+      .facts {
+        display: flex;
+        flex-wrap: wrap;
+        gap: .5rem;
+        margin: 0;
+        padding: 0;
+        list-style: none;
+        font-size: .82rem;
+      }
+      .facts li { padding: .35rem .6rem; border: 1px solid; border-radius: 2px; }
+      .mm .facts li { border-color: var(--mm-rule); font-family: ui-monospace, Menlo, Consolas, monospace; }
+      .he .facts li { border-color: #3c352f; color: var(--he-dim); }
+      figure {
+        margin: auto 0 0;
+        border: 1px solid;
+        border-radius: 3px;
+        overflow: hidden;
+        box-shadow: 0 18px 40px rgb(0 0 0 / .18);
+        transform: translateY(6px) rotate(-.6deg);
+        transition: transform 320ms cubic-bezier(.2,.7,.2,1);
+      }
+      .he figure { transform: translateY(6px) rotate(.6deg); border-color: #3c352f; box-shadow: 0 18px 50px rgb(0 0 0 / .55); }
+      .mm figure { border-color: var(--mm-rule); }
+      .door:hover figure, .door:focus-visible figure { transform: translateY(0) rotate(0); }
+      figure img { display: block; width: 100%; height: auto; }
+      .play {
+        align-self: flex-start;
+        display: inline-flex;
+        align-items: center;
+        gap: .6rem;
+        min-height: 48px;
+        padding: .7rem 1.2rem;
+        font-weight: 650;
+        letter-spacing: .04em;
+      }
+      .mm .play { background: var(--mm-ink); color: var(--mm-paper); font-family: ui-monospace, Menlo, Consolas, monospace; font-size: .9rem; }
+      .he .play { background: var(--he-coral); color: #14110f; font-size: .95rem; }
+      footer {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        gap: .6rem 2rem;
+        padding: 1.1rem clamp(1.4rem, 4.5vw, 4rem);
+        background: #0c0a09;
+        color: #b8ad9c;
+        font-size: .85rem;
+      }
+      footer p { margin: 0; }
+      footer a { color: #f1e8d8; text-underline-offset: .2em; }
+      footer a:focus-visible { outline: 3px solid var(--he-mint); outline-offset: 2px; }
+      @media (max-width: 820px) {
+        .doors { grid-template-columns: 1fr; }
+        .mm { border-right: 0; border-bottom: 1px solid var(--mm-rule); }
+        figure { margin-top: .4rem; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .door::after, figure { transition: none; }
+        figure, .he figure { transform: none; }
+      }
+    </style>
+  </head>
+  <body>
+    <main class="doors" aria-label="Two trivia games">
+      <h1 class="visually-hidden" style="position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%)">Trivia by Anthony Mercer</h1>
+      <a class="door mm" href="mind_mesh/mindmesh_field_atlas_v3.html">
+        <p class="label"><b>●</b> GAME ONE: PEOPLE</p>
+        <h2>MINDMESH <span>The Human Signal Field Atlas</span></h2>
+        <p class="ask">How well do you understand people, and how well do you know when you might be wrong? Make a judgment, price your confidence, then open the evidence.</p>
+        <ul class="facts">
+          <li>160 cards</li>
+          <li>100 research sources</li>
+          <li>solo or local multiplayer</li>
+        </ul>
+        <span class="play">Play MINDMESH</span>
+        <figure><img src="assets/mindmesh.jpg" width="1200" height="833" alt="A MINDMESH card in play: a question, confidence choices and the field atlas layout"></figure>
+      </a>
+      <a class="door he" href="the_human_edge/">
+        <p class="label"><b>■</b> Game two: judgment</p>
+        <h2>The Human <span>Edge</span></h2>
+        <p class="ask">Consequential knowledge, played aloud. Strategy, learning, probability, finance and self-defence against bad reasoning, with three sealed hints per card and the mechanism behind every answer.</p>
+        <ul class="facts">
+          <li>120 cards</li>
+          <li>12 domains</li>
+          <li>solo or host a table</li>
+        </ul>
+        <span class="play">Play The Human Edge</span>
+        <figure><img src="assets/human-edge.jpg" width="1200" height="720" alt="The Human Edge in play: a question card, the domain index and the round ledger"></figure>
+      </a>
+    </main>
+    <footer>
+      <p>Two trivia games by Anthony Mercer. They run in the browser with no account and no tracking; once a game has loaded it needs no network.</p>
+      <p><a href="https://github.com/antonsoo/trivia">Source code</a>, AGPL-3.0. <a href="https://antonsoo.github.io/officina/">Part of Officina</a></p>
+    </footer>
+  </body>
+</html>

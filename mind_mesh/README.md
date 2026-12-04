@@ -32,8 +32,7 @@ MINDMESH requires no installation, account, server, package manager, framework, 
 
 The game runs offline. Internet access is needed only when opening a cited research source.
 
-<!-- Replace the placeholder below after publishing with GitHub Pages. -->
-**Live demo:** `https://YOUR-USERNAME.github.io/YOUR-REPOSITORY/`
+**Play it:** https://antonsoo.github.io/trivia/mind_mesh/mindmesh_field_atlas_v3.html
 
 ## What MINDMESH is
 
