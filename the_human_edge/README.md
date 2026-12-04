@@ -275,4 +275,4 @@ Please separate content corrections from large visual or architectural changes w
 
 ---
 
-By Anton Soloviev `https://github.com/antonsoo/`
+By Anthony Mercer `https://github.com/antonsoo/`

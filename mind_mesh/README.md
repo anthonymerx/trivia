@@ -405,4 +405,4 @@ Edition 03 · Application `3.0.0` · Deck `3.0.0` · 2026-08-23
 
 ---
 
-By Anton Soloviev (`https://github.com/antonsoo`)
+By Anthony Mercer (`https://github.com/antonsoo`)
