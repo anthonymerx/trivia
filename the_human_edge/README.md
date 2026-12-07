@@ -2,7 +2,7 @@
 
 > **Consequential knowledge, played aloud.**
 
-**Play it:** https://antonsoo.github.io/trivia/the_human_edge/
+**Play it:** https://anthonymerx.github.io/trivia/the_human_edge/
 
 The Human Edge is a browser-based trivia game about ideas that materially improve judgment, learning, strategy, communication, financial reasoning, systems thinking, and digital self-defense.
 
@@ -275,4 +275,4 @@ Please separate content corrections from large visual or architectural changes w
 
 ---
 
-By Anthony Mercer `https://github.com/antonsoo/`
+By Anthony Mercer `https://github.com/anthonymerx/`

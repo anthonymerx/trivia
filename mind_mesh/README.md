@@ -32,7 +32,7 @@ MINDMESH requires no installation, account, server, package manager, framework, 
 
 The game runs offline. Internet access is needed only when opening a cited research source.
 
-**Play it:** https://antonsoo.github.io/trivia/mind_mesh/mindmesh_field_atlas_v3.html
+**Play it:** https://anthonymerx.github.io/trivia/mind_mesh/mindmesh_field_atlas_v3.html
 
 ## What MINDMESH is
 
@@ -405,4 +405,4 @@ Edition 03 · Application `3.0.0` · Deck `3.0.0` · 2026-08-23
 
 ---
 
-By Anthony Mercer (`https://github.com/antonsoo`)
+By Anthony Mercer (`https://github.com/anthonymerx`)

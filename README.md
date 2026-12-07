@@ -4,7 +4,7 @@
 
 Caution! The trivia games are challenging!
 
-**Play in the browser: https://antonsoo.github.io/trivia/**
+**Play in the browser: https://anthonymerx.github.io/trivia/**
 
 | Game | What it asks | Size |
 | --- | --- | --- |
